@@ -115,8 +115,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media(max-width:700px){.problem__stick{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;gap:28px}.feedphone{width:150px}}
 
 /* VIDEO */
-.watch{background:var(--teal)}
-.watch .h2{color:var(--paper)}
+.watch{background:var(--paper);color:var(--ink)}
+.watch .h2{color:var(--ink)}
 .screen{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 0 rgba(0,0,0,.16),0 40px 90px rgba(0,0,0,.3)}
 .screen video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e6b63}
 .screen__play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,107,99,.15);transition:opacity .3s}
@@ -329,19 +329,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     </div>
   </section>
 
-  <!-- 2. The film -->
-  <section class="sec watch" id="watch">
-    <div class="wrap">
-      <p class="kicker rv" style="color:#ffd9c9">The 20-second explainer</p>
-      <h2 class="h2 rv split">Watch Waqt in action</h2>
-      <div class="screen rv" id="screen">
-        <video id="vid" src="waqt-explainer.mp4" poster="poster.jpg" playsinline preload="metadata" controls></video>
-        <button class="screen__play" id="playbtn" aria-label="Play the explainer video"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg></span></button>
-      </div>
-      <div class="watch__row rv"><span>The problem → a better break → learn → focus → results</span><span>0:20 · no sound needed</span></div>
-    </div>
-  </section>
-
   <!-- 3. How it works, with the app rebuilt to try -->
   <section class="sec how" id="how">
     <div class="wrap">
@@ -491,6 +478,19 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     </div>
   </section>
 
+  <!-- The film, at the end -->
+  <section class="sec watch" id="watch">
+    <div class="wrap">
+      <p class="kicker rv">The 20-second explainer</p>
+      <h2 class="h2 rv split">Watch Waqt in action</h2>
+      <div class="screen rv" id="screen">
+        <video id="vid" src="waqt-explainer.mp4" poster="poster.jpg" playsinline preload="metadata" controls></video>
+        <button class="screen__play" id="playbtn" aria-label="Play the explainer video"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg></span></button>
+      </div>
+      <div class="watch__row rv"><span>The problem → a better break → learn → focus → results</span><span>0:20 · no sound needed</span></div>
+    </div>
+  </section>
+
   <section class="outro" id="end">
     <p class="big rv">Less scrolling.<br><em>More focus.</em></p>
     <p class="sub rv">Break the Scroll · Make every minute count.</p>
@@ -513,7 +513,7 @@ document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay =
 
 /* top bar label + progress */
 const crumb = $("#crumb"), bar = $(".progress");
-const names = { top: "Break the Scroll", problem: "The problem", watch: "The explainer", how: "How it works", hr: "For HR", end: "Less scrolling. More focus." };
+const names = { top: "Break the Scroll", problem: "The problem", how: "How it works", hr: "For HR", watch: "The explainer", end: "Less scrolling. More focus." };
 const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { crumb.style.opacity = 0; setTimeout(() => { crumb.textContent = names[e.target.id] || "Break the Scroll"; crumb.style.opacity = 1; }, 200); } }), { rootMargin: "-45% 0px -45% 0px" });
 document.querySelectorAll("#top, main section[id]").forEach(s => so.observe(s));
 
